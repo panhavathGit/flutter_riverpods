@@ -4,16 +4,18 @@ import 'package:learn_riverpod/screens/cart_screen.dart';
 class CartIcon extends StatelessWidget {
   const CartIcon({super.key});
 
+  void goToCart(BuildContext context){
+    Navigator.push(context, MaterialPageRoute(builder: (context){
+      return CartScreen();
+    }));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         IconButton(
-          onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context){
-              return CartScreen();
-            }));
-          }, 
+          onPressed: () => goToCart(context),
           icon: Icon(Icons.shopping_bag_outlined)
         ),
         Positioned(
